@@ -472,28 +472,17 @@ window.addEventListener("popstate", (event) => {
 }
 
   
+
 async function startQuizWithMonetag() {
     const showAd = window.show_12331657;
 
-    // Start the quiz even if Monetag is unavailable.
+    // Start the quiz if Monetag is unavailable.
     if (typeof showAd !== "function") {
         startQuiz();
         return;
     }
 
     const ymid = `quiz-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-
-    // Safety timeout: never hold up the examination.
-    let quizStarted = false;
-
-    const startQuizOnce = () => {
-        if (!quizStarted) {
-            quizStarted = true;
-            startQuiz();
-        }
-    };
-
-    const safetyTimer = setTimeout(startQuizOnce, 6000);
 
     try {
         await showAd({
@@ -502,8 +491,6 @@ async function startQuizWithMonetag() {
             ymid: ymid,
             requestVar: "start_quiz"
         });
-
-        if (quizStarted) return;
 
         await showAd({
             type: "end",
@@ -514,11 +501,9 @@ async function startQuizWithMonetag() {
     } catch (error) {
         console.warn("Monetag advert unavailable:", error);
     } finally {
-        clearTimeout(safetyTimer);
-        startQuizOnce();
+        startQuiz();
     }
 }
-
  
   function renderQuestion() {
     const question = currentQuestions[currentQuestionIndex];
