@@ -135,7 +135,6 @@
 }
 
   </style>
-  <script src="https://libtl.com/sdk.js" data-zone="12331657" data-sdk="show_12331657"></script>
 </head>
   
 <body>
@@ -194,7 +193,7 @@
     <p>This practice quiz contains 10 multiple-choice questions.</p>
     <p>After completing the quiz, you can review your score, correct answers and explanations.</p>
 
-    <button class="primary-button" onclick="startQuizWithMonetag()">
+    <button class="primary-button" onclick="startQuiz()">
         Start Quiz
     </button>
 
@@ -473,9 +472,8 @@ window.addEventListener("popstate", (event) => {
 
   
 
-async function startQuizWithMonetag() {
-    const showAd = window.show_12331657;
-
+async function startQuiz() {
+    
     // Start the quiz if Monetag is unavailable.
     if (typeof showAd !== "function") {
         startQuiz();
