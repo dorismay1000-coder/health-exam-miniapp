@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#123B5D">
   <title>Health Exam Platform</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
 
   <style>
     * { box-sizing: border-box; }
@@ -135,6 +136,7 @@
 }
 
   </style>
+  
 </head>
   
 <body>
@@ -193,10 +195,9 @@
     <p>This practice quiz contains 10 multiple-choice questions.</p>
     <p>After completing the quiz, you can review your score, correct answers and explanations.</p>
 
-    <button class="primary-button" onclick="startQuiz()">
-        Start Quiz
-    </button>
-
+   <button class="primary-button" onclick="startQuizWithAdsGram()">
+    Start Quiz
+</button>
     <button class="secondary-button" onclick="showHome()">
         Back to Subjects
     </button>
@@ -470,35 +471,21 @@ window.addEventListener("popstate", (event) => {
     renderQuestion();
 }
 
-  
-
-async function startQuiz() {
-    
-    // Start the quiz if Monetag is unavailable.
-    if (typeof showAd !== "function") {
-        startQuiz();
-        return;
-    }
-
-    const ymid = `quiz-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-
+async function startQuizWithAdsGram() {
     try {
-        await showAd({
-            type: "preload",
-            timeout: 5,
-            ymid: ymid,
-            requestVar: "start_quiz"
-        });
+        if (typeof window.Adsgram?.init === "function") {
+            const adController = window.Adsgram.init({
+                blockId: "int-62849"
+            });
 
-        await showAd({
-            type: "end",
-            ymid: ymid,
-            requestVar: "start_quiz"
-        });
-
+            await adController.show();
+        } else {
+            console.warn("AdsGram SDK is not available. Starting the quiz without an advert.");
+        }
     } catch (error) {
-        console.warn("Monetag advert unavailable:", error);
+        console.warn("AdsGram interstitial unavailable:", error);
     } finally {
+        // Always allow the student to start the quiz.
         startQuiz();
     }
 }
