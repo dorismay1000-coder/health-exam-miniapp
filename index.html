@@ -475,8 +475,10 @@ async function startQuizWithAdsGram() {
     try {
         if (typeof window.Adsgram?.init === "function") {
             const adController = window.Adsgram.init({
-                blockId: "int-62849"
-            });
+    blockId: "int-62849",
+    debug: true,
+    debugConsole: true
+});
 
             await adController.show();
         } else {
